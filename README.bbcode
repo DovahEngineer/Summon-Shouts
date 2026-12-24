@@ -1,0 +1,195 @@
+
+[center]
+[size=6][b]SKYRIM CUSTOM SHOUTS[/b][/size]
+[i]Summon anything. Go anywhere. Let Skyrim surprise you![/i]
+
+A collection of custom shouts that lets you summon random items at your crosshair or teleport yourself to a random town in Skyrim.
+[/center]
+
+[hr]
+
+[center][size=5][b]FEATURES[/b][/size][/center]
+
+[size=4][b]1. Summon Random Food[/b][/size]
+
+Summons a randomly selected food or drink item directly at your crosshair.
+
+[b]Includes:[/b]
+[list]
+[*]Sweet Rolls
+[*]Cheese Wheels
+[*]Bread and Apples
+[*]Mead
+[*]Vegetable Soup
+[*]Mammoth Steak
+[*]Skooma
+[*]And more!
+[/list]
+
+[hr]
+
+[size=4][b]2. Summon Random Weapon[/b][/size]
+
+Summons a randomly selected weapon directly at your crosshair.
+
+[b]Includes:[/b]
+[list]
+[*]Iron, Steel, Orcish, Dwarven and Elven weapons
+[*]Glass, Ebony and Daedric weapons
+[*]Daggers, swords, bows, maces and war axes
+[*]Dawnbreaker
+[*]Chillrend
+[*]Mehrunes' Razor
+[*]Mace of Molag Bal
+[*]Wabbajack
+[*]Wuuthrad
+[*]Ebony Blade
+[/list]
+
+[hr]
+
+[size=4][b]3. Summon Mystery Item[/b][/size]
+
+A surprise every time you use this shout!
+
+[list]
+[*][color=#2ecc71][b]90% chance:[/b][/color] Summons a random item.
+[*][color=#3498db][b]10% chance:[/b][/color] Teleports you to a randomly selected town.
+[/list]
+
+The random item pool combines food, weapons and treasures.
+
+[hr]
+
+[size=4][b]Random Town Destinations[/b][/size]
+
+Possible destinations include:
+
+[list]
+[*]Whiterun
+[*]Solitude
+[*]Windhelm
+[*]Markarth
+[*]Falkreath
+[*]Morthal
+[*]Dawnstar
+[*]Winterhold
+[*]Riverwood
+[*]Rorikstead
+[*]Ivarstead
+[*]Dragon Bridge
+[*]Kynesgrove
+[*]Shor's Stone
+[*]Karthwasten
+[/list]
+
+[hr]
+
+[center][size=5][b]CUSTOMIZATION[/b][/size][/center]
+
+[b]Want more variety? Add your own items and destinations![/b]
+
+All random selection lists are defined directly in [b]main.lua[/b].
+
+[size=3][b]Adding Custom Items[/b][/size]
+
+There are three item categories:
+
+[list]
+[*][b]FOODS[/b]
+[*][b]WEAPONS[/b]
+[*][b]TREASURES[/b]
+[/list]
+
+Add a new entry to the appropriate list:
+
+[code=lua]
+{ id = 0x00000000, name = "Your Item Name" },
+[/code]
+
+Replace the example FormID with the actual Skyrim item FormID.
+
+[size=3][b]Adding Custom Towns[/b][/size]
+
+Find the [b]TOWNS[/b] list and add another entry:
+
+[code=lua]
+{ id = 0x00000000, name = "Your Town Name" },
+[/code]
+
+Use a valid map marker reference FormID supported by Player.MoveToFormID.
+
+[size=3][b]Changing Teleport Probability[/b][/size]
+
+You can adjust the probability of random teleportation:
+
+[code=lua]
+local TOWN_TELEPORT_CHANCE = 0.1
+[/code]
+
+[b]Examples:[/b]
+
+[list]
+[*]0.05 = 5% teleport chance
+[*]0.10 = 10% teleport chance
+[*]0.25 = 25% teleport chance
+[*]0.50 = 50% teleport chance
+[*]1.00 = 100% teleport chance
+[/list]
+
+The remaining probability is used for summoning a random item.
+
+[hr]
+
+[center][size=5][b]INSTALLATION[/b][/size][/center]
+
+[list=1]
+[*]Install the required mod framework and dependencies.
+[*]Install Skyrim Custom Shouts.
+[*]Launch Skyrim.
+[*]Load your save.
+[*]The custom shouts register automatically when the save is loaded.
+[/list]
+
+[hr]
+
+[center][size=5][b]REQUIREMENTS[/b][/size][/center]
+
+[list]
+[*]Skyrim Special Edition / Anniversary Edition (depending on framework compatibility).
+[*]SKSE-compatible runtime.
+[*]Lua Loader and its required dependencies.
+[/list]
+
+[hr]
+
+[center][size=5][b]TECHNICAL DETAILS[/b][/size][/center]
+
+The mod uses the following custom player functions:
+
+[code=lua]
+Player.RegisterCustomShout()
+Player.PlaceObjectAtCrosshair()
+Player.MoveToFormID()
+[/code]
+
+Shouts are registered through the SaveLoaded event.
+
+[hr]
+
+[center][size=5][b]NOTES[/b][/size][/center]
+
+[list]
+[*]Item entries must use valid FormIDs.
+[*]Town entries must use valid map marker references.
+[*]Custom items from other mods require their respective plugins.
+[*]Keep backups of main.lua before editing.
+[/list]
+
+[hr]
+
+[center]
+[size=5][b]SUMMON ANYTHING. GO ANYWHERE.[/b][/size]
+
+[i]Let Skyrim surprise you![/i]
+[/center]
